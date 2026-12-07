@@ -1,0 +1,1058 @@
+
+/* =========================================
+   AGRIMIND AI - ABOUT PAGE
+========================================= */
+
+.agabout-page {
+  --ag-green: #16803d;
+  --ag-dark: #123d29;
+  --ag-text: #183528;
+  --ag-muted: #64766c;
+  --ag-light: #eff7f0;
+  --ag-border: #e1eae3;
+
+  min-height: 100vh;
+  background: #ffffff;
+  color: var(--ag-text);
+  font-family: "Inter", "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+
+.agabout-page * {
+  box-sizing: border-box;
+}
+
+.agabout-page a {
+  text-decoration: none;
+}
+
+.agabout-page button {
+  font-family: inherit;
+}
+
+.agabout-page h1,
+.agabout-page h2,
+.agabout-page h3,
+.agabout-page h4,
+.agabout-page p {
+  margin: 0;
+}
+
+.agabout-page img {
+  display: block;
+  max-width: 100%;
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.agabout-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--ag-border);
+}
+
+.agabout-nav-inner {
+  max-width: 1280px;
+  margin: auto;
+  min-height: 78px;
+  padding: 12px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.agabout-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ag-dark);
+}
+
+.agabout-brand-icon {
+  width: 47px;
+  height: 47px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #15803d, #22a65a);
+  color: white;
+  display: grid;
+  place-items: center;
+}
+
+.agabout-brand span {
+  display: block;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.agabout-brand small {
+  display: block;
+  color: var(--ag-muted);
+  font-size: 10px;
+  letter-spacing: 0.5px;
+}
+
+.agabout-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.agabout-nav-links > a {
+  color: #53655b;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.agabout-nav-links > a:hover,
+.agabout-nav-links > a.active {
+  color: var(--ag-green);
+}
+
+.agabout-nav-links .agabout-nav-button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--ag-green);
+  color: white;
+  padding: 11px 21px;
+  border-radius: 9px;
+}
+
+.agabout-nav-links .agabout-nav-button:hover {
+  color: white;
+  background: #116630;
+}
+
+.agabout-menu-button {
+  display: none;
+  border: 0;
+  background: #eef7ef;
+  color: var(--ag-green);
+  padding: 10px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.agabout-hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 85% 10%,
+      rgba(64, 180, 102, 0.22),
+      transparent 40%
+    ),
+    linear-gradient(125deg, #0d3321, #165334);
+  padding: 85px 30px 100px;
+}
+
+.agabout-hero-inner {
+  max-width: 1220px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 65px;
+}
+
+.agabout-hero-content {
+  color: #ffffff;
+}
+
+.agabout-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #bbf7d0;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 23px;
+}
+
+.agabout-hero-content h1 {
+  font-size: clamp(40px, 5vw, 65px);
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -2px;
+  margin-bottom: 24px;
+}
+
+.agabout-hero-content h1 span {
+  display: block;
+  color: #86efac;
+}
+
+.agabout-hero-content > p {
+  max-width: 560px;
+  color: #d0e6d7;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.agabout-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.agabout-primary-button,
+.agabout-secondary-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 23px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: 0.25s ease;
+}
+
+.agabout-primary-button {
+  background: #22a652;
+  color: white;
+}
+
+.agabout-primary-button:hover {
+  background: #2bbd60;
+  transform: translateY(-2px);
+}
+
+.agabout-secondary-button {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: white;
+}
+
+.agabout-secondary-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.agabout-hero-benefits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 19px;
+  margin-top: 28px;
+}
+
+.agabout-hero-benefits span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #d3ebdb;
+  font-size: 12px;
+}
+
+.agabout-hero-benefits svg {
+  color: #86efac;
+}
+
+/* HERO IMAGE */
+
+.agabout-hero-visual {
+  position: relative;
+  min-height: 400px;
+  border-radius: 25px;
+  background: #29633e;
+}
+
+.agabout-hero-image {
+  width: 100%;
+  height: 430px;
+  object-fit: cover;
+  border-radius: 25px;
+}
+
+.agabout-image-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 25px;
+  background: linear-gradient(
+    transparent 50%,
+    rgba(10, 48, 26, 0.35)
+  );
+}
+
+.agabout-floating-card {
+  position: absolute;
+  bottom: 24px;
+  left: -24px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 16px 20px;
+  border-radius: 15px;
+  background: white;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
+}
+
+.agabout-floating-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #e7f7eb;
+  color: var(--ag-green);
+  display: grid;
+  place-items: center;
+}
+
+.agabout-floating-card strong {
+  display: block;
+  font-size: 15px;
+}
+
+.agabout-floating-card small {
+  display: block;
+  color: var(--ag-muted);
+  font-size: 11px;
+}
+
+/* =========================================
+   STATISTICS
+========================================= */
+
+.agabout-stats {
+  position: relative;
+  z-index: 2;
+  max-width: 1120px;
+  margin: -38px auto 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 26px 15px;
+  background: white;
+  border: 1px solid var(--ag-border);
+  border-radius: 18px;
+  box-shadow: 0 10px 35px rgba(21, 65, 35, 0.08);
+}
+
+.agabout-stat {
+  text-align: center;
+  padding: 8px 15px;
+  border-right: 1px solid var(--ag-border);
+}
+
+.agabout-stat:last-child {
+  border-right: none;
+}
+
+.agabout-stat strong {
+  display: block;
+  font-size: 35px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--ag-green);
+}
+
+.agabout-stat span {
+  font-size: 13px;
+  color: var(--ag-muted);
+}
+
+/* =========================================
+   GENERAL SECTION STYLING
+========================================= */
+
+.agabout-section {
+  max-width: 1220px;
+  margin: auto;
+  padding: 85px 25px;
+}
+
+.agabout-eyebrow {
+  display: inline-block;
+  color: var(--ag-green);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 13px;
+}
+
+.agabout-section-heading {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 45px;
+}
+
+.agabout-section-heading h2,
+.agabout-intro-content h2 {
+  font-size: clamp(28px, 3.5vw, 39px);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.9px;
+  color: var(--ag-dark);
+  margin-bottom: 15px;
+}
+
+.agabout-section-heading p {
+  color: var(--ag-muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   ABOUT INTRODUCTION
+========================================= */
+
+.agabout-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+  align-items: center;
+}
+
+.agabout-intro-image img {
+  width: 100%;
+  height: 390px;
+  object-fit: cover;
+  border-radius: 22px;
+}
+
+.agabout-intro-content > p {
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--ag-muted);
+  margin-bottom: 15px;
+}
+
+.agabout-intro-points {
+  display: grid;
+  gap: 13px;
+  margin-top: 23px;
+}
+
+.agabout-intro-points span {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.agabout-intro-points svg {
+  color: var(--ag-green);
+  flex-shrink: 0;
+}
+
+/* =========================================
+   FEATURES
+========================================= */
+
+.agabout-features-section {
+  background: #f4f8f4;
+  scroll-margin-top: 78px;
+}
+
+.agabout-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 23px;
+}
+
+.agabout-feature-card {
+  padding: 28px;
+  background: white;
+  border: 1px solid var(--ag-border);
+  border-radius: 17px;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.agabout-feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 35px rgba(22, 100, 45, 0.09);
+  border-color: #a9d5b4;
+}
+
+.agabout-feature-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.agabout-feature-icon {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background: #e8f5ea;
+  color: var(--ag-green);
+  display: grid;
+  place-items: center;
+}
+
+.agabout-feature-tag {
+  background: #f0f7f1;
+  color: #36734a;
+  border-radius: 20px;
+  padding: 5px 10px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.agabout-feature-card h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  margin-bottom: 11px;
+  font-weight: 750;
+}
+
+.agabout-feature-card p {
+  font-size: 14px;
+  color: var(--ag-muted);
+  line-height: 1.85;
+}
+
+/* =========================================
+   HOW IT WORKS
+========================================= */
+
+.agabout-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.agabout-step-card {
+  position: relative;
+  padding: 35px 25px;
+  border: 1px solid var(--ag-border);
+  border-radius: 18px;
+  text-align: center;
+  background: white;
+}
+
+.agabout-step-number {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 37px;
+  font-weight: 800;
+  color: #e1efe4;
+}
+
+.agabout-step-icon {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  background: #eaf6ed;
+  color: var(--ag-green);
+  display: grid;
+  place-items: center;
+}
+
+.agabout-step-card h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.agabout-step-card p {
+  font-size: 14px;
+  color: var(--ag-muted);
+  line-height: 1.8;
+}
+
+/* =========================================
+   MISSION AND VISION
+========================================= */
+
+.agabout-mission-section {
+  background: #f1f7f2;
+}
+
+.agabout-mission-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+
+.agabout-mission-card {
+  padding: 35px;
+  background: white;
+  border: 1px solid var(--ag-border);
+  border-radius: 20px;
+}
+
+.agabout-mission-icon {
+  width: 62px;
+  height: 62px;
+  background: #e5f5e9;
+  color: var(--ag-green);
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+}
+
+.agabout-mission-card h2 {
+  font-size: 26px;
+  margin-bottom: 12px;
+}
+
+.agabout-mission-card p {
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--ag-muted);
+}
+
+/* =========================================
+   TECHNOLOGIES
+========================================= */
+
+.agabout-tech-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.agabout-tech-card {
+  padding: 25px 20px;
+  border: 1px solid var(--ag-border);
+  border-radius: 16px;
+  background: white;
+  transition: 0.25s ease;
+}
+
+.agabout-tech-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(15, 70, 35, 0.07);
+}
+
+.agabout-tech-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 17px;
+}
+
+.agabout-tech-category {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+  color: var(--ag-muted);
+}
+
+.agabout-tech-card h3 {
+  font-size: 18px;
+  margin: 5px 0 9px;
+}
+
+.agabout-tech-card p {
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--ag-muted);
+}
+
+/* =========================================
+   CALL TO ACTION
+========================================= */
+
+.agabout-cta-wrapper {
+  max-width: 1220px;
+  margin: auto;
+  padding: 0 25px 85px;
+}
+
+.agabout-cta {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 60px 25px;
+  border-radius: 25px;
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(134, 239, 172, 0.15),
+      transparent 45%
+    ),
+    linear-gradient(135deg, #10432a, #16803d);
+  color: white;
+}
+
+.agabout-cta-icon {
+  width: 78px;
+  height: 78px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 20px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  color: #bbf7d0;
+}
+
+.agabout-cta h2 {
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.3;
+  margin-bottom: 14px;
+  font-weight: 800;
+}
+
+.agabout-cta p {
+  max-width: 600px;
+  margin: auto;
+  color: #d4efdd;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.agabout-cta-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: white;
+  color: #12632e;
+  font-size: 14px;
+  font-weight: 750;
+  border-radius: 10px;
+  padding: 15px 24px;
+  margin-top: 25px;
+  transition: 0.25s ease;
+}
+
+.agabout-cta-button:hover {
+  background: #e5f8e9;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.agabout-footer {
+  background: #102f20;
+  color: white;
+  padding: 50px 25px 0;
+}
+
+.agabout-footer-inner {
+  max-width: 1170px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  gap: 45px;
+  padding-bottom: 40px;
+}
+
+.agabout-footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #86efac;
+  margin-bottom: 13px;
+}
+
+.agabout-footer-logo h3 {
+  font-size: 23px;
+  color: white;
+}
+
+.agabout-footer-brand p {
+  max-width: 350px;
+  color: #b3cbbd;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.agabout-footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.agabout-footer-links h4 {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.agabout-footer-links a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #b3cbbd;
+  font-size: 13px;
+  transition: color 0.2s;
+}
+
+.agabout-footer-links a:hover {
+  color: #86efac;
+}
+
+.agabout-footer-bottom {
+  max-width: 1170px;
+  margin: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 20px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  color: #9bb6a5;
+  font-size: 12px;
+}
+
+.agabout-footer-bottom span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1200px) {
+
+  .agabout-stats {
+    margin-left: 30px;
+    margin-right: 30px;
+  }
+
+  .agabout-hero-inner {
+    gap: 40px;
+  }
+
+  .agabout-intro {
+    gap: 40px;
+  }
+
+}
+
+@media (max-width: 1000px) {
+
+  .agabout-hero-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+
+  .agabout-hero-content h1 {
+    font-size: 43px;
+  }
+
+  .agabout-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .agabout-tech-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .agabout-hero-image {
+    height: 400px;
+  }
+
+  .agabout-floating-card {
+    left: 12px;
+    bottom: 15px;
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .agabout-nav-inner {
+    padding: 12px 20px;
+    min-height: 70px;
+  }
+
+  .agabout-menu-button {
+    display: grid;
+    place-items: center;
+  }
+
+  .agabout-nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 22px;
+    border-bottom: 1px solid var(--ag-border);
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.06);
+  }
+
+  .agabout-nav-links.agabout-nav-open {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .agabout-nav-button {
+    justify-content: center;
+  }
+
+  .agabout-hero {
+    padding: 55px 22px 80px;
+  }
+
+  .agabout-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .agabout-hero-content h1 {
+    font-size: 44px;
+  }
+
+  .agabout-hero-visual {
+    min-height: auto;
+  }
+
+  .agabout-hero-image {
+    height: 320px;
+  }
+
+  .agabout-stats {
+    grid-template-columns: repeat(2, 1fr);
+    margin-left: 20px;
+    margin-right: 20px;
+    gap: 20px 0;
+  }
+
+  .agabout-stat:nth-child(2) {
+    border-right: 0;
+  }
+
+  .agabout-section {
+    padding: 60px 22px;
+  }
+
+  .agabout-intro {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .agabout-intro-image img {
+    height: 300px;
+  }
+
+  .agabout-steps-grid,
+  .agabout-mission-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .agabout-footer-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+
+  .agabout-footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .agabout-footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .agabout-cta-wrapper {
+    padding: 0 22px 60px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .agabout-brand span {
+    font-size: 18px;
+  }
+
+  .agabout-brand-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .agabout-hero-content h1 {
+    font-size: 37px;
+    letter-spacing: -1px;
+  }
+
+  .agabout-hero-content > p {
+    font-size: 14px;
+  }
+
+  .agabout-hero-actions {
+    flex-direction: column;
+  }
+
+  .agabout-hero-benefits {
+    gap: 10px;
+  }
+
+  .agabout-hero-image {
+    height: 260px;
+  }
+
+  .agabout-floating-card {
+    padding: 12px;
+    right: 12px;
+  }
+
+  .agabout-stat strong {
+    font-size: 29px;
+  }
+
+  .agabout-stat span {
+    font-size: 11px;
+  }
+
+  .agabout-feature-grid,
+  .agabout-tech-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .agabout-feature-card,
+  .agabout-mission-card {
+    padding: 24px;
+  }
+
+  .agabout-footer-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .agabout-footer-brand {
+    grid-column: auto;
+  }
+
+  .agabout-cta-button {
+    font-size: 12px;
+    padding: 13px 15px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .agabout-page *,
+  .agabout-page *::before,
+  .agabout-page *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+
+}
