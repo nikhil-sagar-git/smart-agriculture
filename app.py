@@ -31,8 +31,6 @@ load_dotenv()
 
 app = Flask(__name__)
 
-app = Flask(__name__)
-
 CORS(
     app,
     resources={
@@ -171,6 +169,113 @@ def predictfertilizer():
 
     except Exception as e:
         return jsonify({"error": str(e)})
+
+
+# =====================================================
+# CROP PREDICTION - SHARED FUNCTION
+# =====================================================
+
+def get_crop_prediction(data):
+    load_models()
+
+    features = np.array([[
+        float(data["nitrogen"]),
+        float(data["phosporous"]),
+        float(data["potash"]),
+        float(data["temperature"]),
+        float(data["humidity"]),
+        float(data["ph"]),
+        float(data["rainfall"])
+    ]])
+
+    prediction = cropmodel.predict(features)[0]
+    crop_name = crop_labels[int(prediction)]
+
+    return {"crop": crop_name}
+
+
+# =====================================================
+# CROP PREDICTION API
+# =====================================================
+
+@app.route("/predict", methods=["POST"])
+def predict():
+    try:
+        data = request.get_json()
+        result = get_crop_prediction(data)
+
+        return jsonify(result)
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 400
+
+
+# =====================================================
+# FERTILIZER PREDICTION - SHARED FUNCTION
+# =====================================================
+
+def get_fertilizer_prediction(data):
+    load_models()
+
+    cropdata = list(crop_dict.keys())[
+        list(crop_dict.values()).index(data["Crop"])
+    ]
+
+    features = np.array([[
+        float(data["PH"]),
+        float(data["Nitrogen"]),
+        float(data["Phosphorous"]),
+        float(data["Potassium"]),
+        float(data["Temperature"]),
+        float(data["Rainfall"]),
+        float(data["Moisture"]),
+        float(cropdata)
+    ]])
+
+    prediction = fertilizermodel.predict(features)[0]
+
+    fertilizername = labels_fertilizer[int(prediction)]
+
+    remark = (
+        "Suitable for general use across "
+        "various soil and crop types."
+    )
+
+    if fertilizername == "Compost":
+        remark = "Improves soil structure and organic matter."
+
+    elif fertilizername == "Urea":
+        remark = "High nitrogen for leafy growth."
+
+    elif fertilizername == "DAP":
+        remark = "Supports root development with phosphorus."
+
+    elif fertilizername == "Lime":
+        remark = "Neutralizes acidic soil."
+
+    elif fertilizername == "Gypsum":
+        remark = "Improves soil structure and reduces salinity."
+
+    return {
+        "fertilizername": fertilizername,
+        "remark": remark
+    }
+
+
+# =====================================================
+# FERTILIZER PREDICTION API
+# =====================================================
+
+@app.route("/predictfertilizer", methods=["POST"])
+def predictfertilizer():
+    try:
+        data = request.get_json()
+        result = get_fertilizer_prediction(data)
+
+        return jsonify(result)
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 400
 
 
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
