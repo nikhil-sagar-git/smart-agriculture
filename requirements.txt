@@ -6,3 +6,5 @@ joblib
 gunicorn
 python-dotenv
 groq
+tensorflow-cpu
+Pillow

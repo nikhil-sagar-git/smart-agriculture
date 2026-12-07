@@ -8,6 +8,25 @@ import numpy as np
 import os
 import json
 
+
+
+
+
+
+
+from pathlib import Path
+from PIL import Image, ImageOps, UnidentifiedImageError
+from threading import Lock
+
+
+
+
+
+
+
+
+
+
 load_dotenv()
 
 app = Flask(__name__)
@@ -456,6 +475,226 @@ def chat():
         return jsonify({
             "error": "The agriculture chatbot is temporarily unavailable."
         }), 502
+
+
+
+
+
+
+# =====================================================
+# PLANT DISEASE DETECTION - MOBILENETV2
+# =====================================================
+
+BASE_DIR = Path(__file__).resolve().parent
+DISEASE_MODEL_DIR = BASE_DIR / "models"
+
+IMG_SIZE = 160
+
+SUPPORTED_PLANTS = ["pepper", "potato", "tomato"]
+
+disease_models = {}
+disease_classes = {}
+
+disease_model_lock = Lock()
+
+
+# =====================================================
+# LAZY LOADING OF DISEASE DETECTION MODELS
+# =====================================================
+
+def load_disease_model(plant):
+
+    with disease_model_lock:
+
+        if plant not in disease_models:
+
+            import tensorflow as tf
+
+            model_path = (
+                DISEASE_MODEL_DIR / f"{plant}_model.keras"
+            )
+
+            classes_path = (
+                DISEASE_MODEL_DIR / f"{plant}_classes.json"
+            )
+
+            if not model_path.is_file():
+                raise FileNotFoundError(
+                    f"Model not found for {plant}"
+                )
+
+            if not classes_path.is_file():
+                raise FileNotFoundError(
+                    f"Class labels not found for {plant}"
+                )
+
+            model = tf.keras.models.load_model(
+                model_path,
+                compile=False
+            )
+
+            with open(classes_path, "r") as file:
+                classes = json.load(file)
+
+            if model.output_shape[-1] != len(classes):
+                raise ValueError("Model and class labels mismatch")
+
+            disease_models[plant] = model
+            disease_classes[plant] = classes
+
+            print(f"{plant.capitalize()} model loaded")
+
+    return disease_models[plant], disease_classes[plant]
+
+
+# =====================================================
+# PLANT DISEASE PREDICTION API
+# =====================================================
+
+@app.route("/predictdisease", methods=["POST"])
+def predictdisease():
+
+    try:
+
+        # Get selected plant from frontend dropdown
+        plant = request.form.get(
+            "plant", ""
+        ).strip().lower()
+
+        # Validate selected plant
+        if plant not in SUPPORTED_PLANTS:
+
+            return jsonify({
+                "success": False,
+                "error": "Please select Pepper, Potato or Tomato"
+            }), 400
+
+        # Validate uploaded image
+        if "image" not in request.files:
+
+            return jsonify({
+                "success": False,
+                "error": "Please upload a leaf image"
+            }), 400
+
+        image_file = request.files["image"]
+
+        if image_file.filename == "":
+
+            return jsonify({
+                "success": False,
+                "error": "No image selected"
+            }), 400
+
+        # Limit uploaded image size to 5 MB
+        image_file.stream.seek(0, 2)
+        file_size = image_file.stream.tell()
+        image_file.stream.seek(0)
+
+        if file_size > 5 * 1024 * 1024:
+
+            return jsonify({
+                "success": False,
+                "error": "Image size must be less than 5 MB"
+            }), 413
+
+        # Read and preprocess image
+        with Image.open(image_file.stream) as uploaded_image:
+
+            image = ImageOps.exif_transpose(uploaded_image)
+
+            image = image.convert("RGB")
+
+            image = image.resize(
+                (IMG_SIZE, IMG_SIZE),
+                Image.Resampling.BILINEAR
+            )
+
+            image_array = np.array(
+                image,
+                dtype=np.float32
+            )
+
+        image_array = np.expand_dims(
+            image_array,
+            axis=0
+        )
+
+        # Load model based on selected plant
+        model, class_names = load_disease_model(plant)
+
+        # Predict disease
+        predictions = model.predict(
+            image_array,
+            verbose=0
+        )[0]
+
+        predicted_index = int(
+            np.argmax(predictions)
+        )
+
+        confidence = float(
+            predictions[predicted_index]
+        ) * 100
+
+        raw_disease = class_names[predicted_index]
+
+        # Format disease name
+        disease_name = " ".join(
+            raw_disease.replace("_", " ").split()
+        )
+
+        # Remove crop name from disease label
+        if disease_name.lower().startswith(plant + " "):
+            disease_name = disease_name[len(plant):].strip()
+
+        if disease_name.lower().startswith("bell "):
+            disease_name = disease_name[5:].strip()
+
+        disease_name = disease_name.title()
+
+        # Determine plant health status
+        is_healthy = "healthy" in raw_disease.lower()
+
+        status = "Healthy" if is_healthy else "Diseased"
+
+        return jsonify({
+            "success": True,
+            "plant": plant.capitalize(),
+            "disease": disease_name,
+            "class_name": raw_disease,
+            "confidence": round(confidence, 2),
+            "status": status,
+            "is_healthy": is_healthy
+        }), 200
+
+    except (
+        UnidentifiedImageError,
+        Image.DecompressionBombError,
+        OSError
+    ) as e:
+
+        if isinstance(e, FileNotFoundError):
+            app.logger.exception("Disease model file missing")
+
+            return jsonify({
+                "success": False,
+                "error": "Disease model is unavailable"
+            }), 500
+
+        return jsonify({
+            "success": False,
+            "error": "Unable to process the uploaded image"
+        }), 400
+
+    except Exception:
+
+        app.logger.exception("Disease prediction failed")
+
+        return jsonify({
+            "success": False,
+            "error": "Disease prediction failed"
+        }), 500
 
 
 # =====================================================
