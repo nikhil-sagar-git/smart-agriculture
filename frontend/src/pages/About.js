@@ -22,12 +22,16 @@ import {
   CloudSun,
   Cpu,
   CheckCircle2,
-  Github,
+  ExternalLink,
   Mail,
   Globe
 } from "lucide-react";
 
 import "./About.css";
+
+// ==========================================
+// PLATFORM FEATURES
+// ==========================================
 
 const features = [
   {
@@ -73,6 +77,10 @@ const features = [
     tag: "Web Technology"
   }
 ];
+
+// ==========================================
+// TECHNOLOGY STACK
+// ==========================================
 
 const technologies = [
   {
@@ -133,6 +141,10 @@ const technologies = [
   }
 ];
 
+// ==========================================
+// HOW IT WORKS
+// ==========================================
+
 const steps = [
   {
     number: "01",
@@ -157,18 +169,27 @@ const steps = [
   }
 ];
 
+// ==========================================
+// ABOUT COMPONENT
+// ==========================================
+
 export default function About() {
+
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <div className="agabout-page">
 
-      {/* NAVBAR */}
+      {/* =====================================
+          NAVBAR
+      ===================================== */}
 
       <header className="agabout-navbar">
+
         <div className="agabout-nav-inner">
 
           <Link to="/" className="agabout-brand">
+
             <div className="agabout-brand-icon">
               <Sprout size={27} />
             </div>
@@ -177,6 +198,7 @@ export default function About() {
               <span>AgriMind AI</span>
               <small>Intelligent Agriculture</small>
             </div>
+
           </Link>
 
           <nav
@@ -184,6 +206,7 @@ export default function About() {
               menuOpen ? "agabout-nav-open" : ""
             }`}
           >
+
             <NavLink
               to="/"
               end
@@ -214,6 +237,7 @@ export default function About() {
               Get Started
               <ArrowRight size={16} />
             </Link>
+
           </nav>
 
           <button
@@ -227,11 +251,14 @@ export default function About() {
           </button>
 
         </div>
+
       </header>
 
       <main>
 
-        {/* HERO SECTION */}
+        {/* =====================================
+            HERO SECTION
+        ===================================== */}
 
         <section className="agabout-hero">
 
@@ -315,7 +342,9 @@ export default function About() {
 
                 <div>
                   <strong>Smart Farming</strong>
-                  <small>Powered by Artificial Intelligence</small>
+                  <small>
+                    Powered by Artificial Intelligence
+                  </small>
                 </div>
 
               </div>
@@ -326,7 +355,9 @@ export default function About() {
 
         </section>
 
-        {/* PLATFORM STATISTICS */}
+        {/* =====================================
+            PLATFORM STATISTICS
+        ===================================== */}
 
         <section className="agabout-stats">
 
@@ -352,16 +383,20 @@ export default function About() {
 
         </section>
 
-        {/* ABOUT INTRODUCTION */}
+        {/* =====================================
+            ABOUT INTRODUCTION
+        ===================================== */}
 
         <section className="agabout-section agabout-intro">
 
           <div className="agabout-intro-image">
+
             <img
               src="/images/agriculture-hero.jpg"
               alt="Sustainable agricultural environment"
               loading="lazy"
             />
+
           </div>
 
           <div className="agabout-intro-content">
@@ -371,8 +406,7 @@ export default function About() {
             </span>
 
             <h2>
-              Transforming agriculture
-              through technology.
+              Transforming agriculture through technology.
             </h2>
 
             <p>
@@ -418,7 +452,9 @@ export default function About() {
 
         </section>
 
-        {/* FEATURES */}
+        {/* =====================================
+            PLATFORM FEATURES
+        ===================================== */}
 
         <section
           className="agabout-features-section"
@@ -447,6 +483,7 @@ export default function About() {
             <div className="agabout-feature-grid">
 
               {features.map((feature) => {
+
                 const Icon = feature.icon;
 
                 return (
@@ -473,6 +510,7 @@ export default function About() {
 
                   </article>
                 );
+
               })}
 
             </div>
@@ -481,7 +519,9 @@ export default function About() {
 
         </section>
 
-        {/* HOW IT WORKS */}
+        {/* =====================================
+            HOW IT WORKS
+        ===================================== */}
 
         <section className="agabout-section">
 
@@ -502,6 +542,7 @@ export default function About() {
           <div className="agabout-steps-grid">
 
             {steps.map((step) => {
+
               const Icon = step.icon;
 
               return (
@@ -524,13 +565,16 @@ export default function About() {
 
                 </article>
               );
+
             })}
 
           </div>
 
         </section>
 
-        {/* MISSION AND VISION */}
+        {/* =====================================
+            MISSION AND VISION
+        ===================================== */}
 
         <section className="agabout-mission-section">
 
@@ -574,7 +618,9 @@ export default function About() {
 
         </section>
 
-        {/* TECHNOLOGY STACK */}
+        {/* =====================================
+            TECHNOLOGY STACK
+        ===================================== */}
 
         <section className="agabout-section">
 
@@ -596,6 +642,7 @@ export default function About() {
           <div className="agabout-tech-grid">
 
             {technologies.map((tech) => {
+
               const Icon = tech.icon;
 
               return (
@@ -624,13 +671,16 @@ export default function About() {
 
                 </article>
               );
+
             })}
 
           </div>
 
         </section>
 
-        {/* CALL TO ACTION */}
+        {/* =====================================
+            CALL TO ACTION
+        ===================================== */}
 
         <section className="agabout-cta-wrapper">
 
@@ -661,7 +711,9 @@ export default function About() {
 
       </main>
 
-      {/* FOOTER */}
+      {/* =====================================
+          FOOTER
+      ===================================== */}
 
       <footer className="agabout-footer">
 
@@ -670,8 +722,11 @@ export default function About() {
           <div className="agabout-footer-brand">
 
             <div className="agabout-footer-logo">
+
               <Sprout size={28} />
+
               <h3>AgriMind AI</h3>
+
             </div>
 
             <p>
@@ -686,8 +741,11 @@ export default function About() {
             <h4>Quick Links</h4>
 
             <Link to="/">Home</Link>
+
             <Link to="/about">About Us</Link>
+
             <Link to="/contact">Contact</Link>
+
             <Link to="/login">Get Started</Link>
 
           </div>
@@ -696,12 +754,14 @@ export default function About() {
 
             <h4>Connect With Us</h4>
 
+            {/* FIXED GITHUB ICON */}
+
             <a
               href="https://github.com/nikhil-sagar-git/smart-agriculture"
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Github size={17} />
+              <ExternalLink size={17} />
               GitHub Repository
             </a>
 
